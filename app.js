@@ -12,7 +12,7 @@ const KEY='post-notebook-v1';
 let items=structuredClone(window.SEED), selected='reo-five',category='すべて',timer;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const states=['ネタ','作成中','確認待ち','予約済み','投稿済み'];
-try{let v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length)items=[...window.SEED.filter(s=>!v.some(x=>x.id===s.id)),...v.map(x=>{const s=window.SEED.find(s=>s.id===x.id);if(!x.draft&&s?.draft)x.draft=s.draft;if(s?.referenceRevision&&s.referenceRevision!==x.referenceRevision){return {...x,...Object.fromEntries(['image','reference','date','likes','views','bookmarks','author','referenceRevision'].map(k=>[k,s[k]]))};}return x})];}catch{}
+try{let v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length)items=[...window.SEED.filter(s=>!v.some(x=>x.id===s.id)),...v.map(x=>{const s=window.SEED.find(s=>s.id===x.id);if(s?.contentRevision&&s.contentRevision!==x.contentRevision)return {...x,...s};if(!x.draft&&s?.draft)x.draft=s.draft;if(s?.referenceRevision&&s.referenceRevision!==x.referenceRevision){return {...x,...Object.fromEntries(['image','reference','date','likes','views','bookmarks','author','referenceRevision'].map(k=>[k,s[k]]))};}return x})];}catch{}
 function url(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function img(s){return typeof s==='string'&&(/^(assets\/[^.][\w.-]+\.(jpg|png|webp)$)/.test(s)||/^data:image\/(png|jpeg|webp);base64,/.test(s))?s:''}
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
